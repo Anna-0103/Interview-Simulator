@@ -40,7 +40,7 @@ def model_reply(messages):
     payload = {"systemInstruction": {"parts": [{"text": SYSTEM +
                "\nReference notes:\n" + notes + "\nCurrent turn:\n" + "\n".join(instructions)}]},
                "contents": contents}
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
     endpoint = "https://generativelanguage.googleapis.com/v1beta/models/"
     request = urllib.request.Request(endpoint + quote(model, safe="") + ":generateContent",
         data=json.dumps(payload).encode(),
